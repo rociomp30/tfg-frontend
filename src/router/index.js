@@ -6,6 +6,7 @@ import {
   createWebHashHistory,
 } from 'vue-router'
 import routes from './routes'
+import { hasActiveSession } from 'src/utils/session'
 
 /*
  * If not building with SSR mode, you can
@@ -31,6 +32,20 @@ export default defineRouter(function (/* { store, ssrContext } */) {
     // quasar.conf.js -> build -> vueRouterMode
     // quasar.conf.js -> build -> publicPath
     history: createHistory(process.env.VUE_ROUTER_BASE),
+  })
+
+  Router.beforeEach((to) => {
+    const isAuthenticated = hasActiveSession()
+
+    if (to.meta.requiresAuth && !isAuthenticated) {
+      return { name: 'login' }
+    }
+
+    if (to.meta.guestOnly && isAuthenticated) {
+      return { name: 'dashboard' }
+    }
+
+    return true
   })
 
   return Router

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256" fill="none">
+  <title>Logo ADN morado</title>
+  <desc>Logo minimalista y moderno de una doble hélice de ADN en morado, pensado para frontend.</desc>
+
+  <defs>
+    <linearGradient id="g" x1="56" y1="32" x2="200" y2="224" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#C084FC"/>
+      <stop offset="1" stop-color="#7E22CE"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Hélices -->
+  <path d="M86 34
+           C146 74, 146 118, 86 158
+           C58 176, 58 206, 86 222"
+        stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>
+
+  <path d="M170 34
+           C110 74, 110 118, 170 158
+           C198 176, 198 206, 170 222"
+        stroke="url(#g)" stroke-width="14" stroke-linecap="round"/>
+
+  <!-- Puentes -->
+  <path d="M102 58 L154 58" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M82 95 L174 95" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M74 128 L182 128" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M82 161 L174 161" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+  <path d="M102 198 L154 198" stroke="url(#g)" stroke-width="12" stroke-linecap="round"/>
+
+  <!-- Punto tech -->
+  <circle cx="128" cy="18" r="8" fill="#A855F7"/>
+</svg>
