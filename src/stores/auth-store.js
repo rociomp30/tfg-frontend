@@ -10,6 +10,14 @@ import { createVariantImport } from 'src/services/variant-import-service'
 import { createUploadedVariant } from 'src/services/uploaded-variant-service'
 import { createAnalysisReportItem } from 'src/services/analysis-report-item-service'
 
+async function syncSessionData(store) {
+  try {
+    await store.refreshRemoteData()
+  } catch (error) {
+    console.warn('No se pudieron cargar los datos remotos de la sesión.', error)
+  }
+}
+
 function normalizeReport(report) {
   const reportStatus = String(report.reportStatus || 'DRAFT').toUpperCase()
   const clinicalHint = `${report.summary || ''} ${report.conclusion || ''}`.toUpperCase()
@@ -24,7 +32,7 @@ function normalizeReport(report) {
     analysisStatus: reportStatus,
     reportStatus,
     title: report.title,
-    resultSummary: report.summary || report.title || 'Informe genetico generado',
+    resultSummary: report.summary || report.title || 'Informe genético generado',
     observations: report.conclusion || 'Sin observaciones adicionales.',
     hasDetectedMutations,
     createdAt: report.createdAt || report.generatedAt || new Date().toISOString(),
@@ -40,6 +48,10 @@ function normalizeReport(report) {
 
 function slugifyReportCode() {
   return `REP-${Date.now()}`
+}
+
+function hasResolvedRole(role) {
+  return ['PATIENT', 'USER', 'PROFESSIONAL', 'ADMIN'].includes(String(role || '').toUpperCase())
 }
 
 export const useAuthStore = defineStore('auth', {
@@ -83,7 +95,7 @@ export const useAuthStore = defineStore('auth', {
       const session = await loginRequest(credentials)
       this.user = session.user
       saveSession(session)
-      await this.refreshRemoteData()
+      void syncSessionData(this)
       return session.user
     },
 
@@ -91,7 +103,7 @@ export const useAuthStore = defineStore('auth', {
       const session = await registerRequest(userData)
       this.user = session.user
       saveSession(session)
-      await this.refreshRemoteData()
+      void syncSessionData(this)
       return session.user
     },
 
@@ -114,9 +126,22 @@ export const useAuthStore = defineStore('auth', {
       this.loading = true
 
       try {
+        const userPatients = await getPatients({ userId: this.user.id })
+
+        if (!hasResolvedRole(this.user.role)) {
+          this.user = {
+            ...this.user,
+            role: userPatients.length ? 'PATIENT' : 'PROFESSIONAL',
+          }
+
+          saveSession({
+            user: this.user,
+            token: loadSession()?.token || null,
+          })
+        }
+
         if (this.isPatient) {
-          const patients = await getPatients({ userId: this.user.id })
-          this.patientProfile = patients[0] || null
+          this.patientProfile = userPatients[0] || null
           this.patients = this.patientProfile ? [this.patientProfile] : []
           this.analyses = this.patientProfile
             ? (await getAnalysisReports({ patientId: this.patientProfile.id })).map(normalizeReport)
@@ -139,12 +164,12 @@ export const useAuthStore = defineStore('auth', {
 
     async createAnalysis(payload) {
       if (!this.user || !this.isProfessional) {
-        throw new Error('Solo el personal sanitario puede registrar analisis.')
+        throw new Error('Solo el personal sanitario puede registrar análisis.')
       }
 
       const patientId = payload.patientId
       if (!patientId) {
-        throw new Error('Selecciona un paciente antes de guardar el analisis.')
+        throw new Error('Selecciona un paciente antes de guardar el análisis.')
       }
 
       const variantImport = await createVariantImport({
@@ -156,7 +181,7 @@ export const useAuthStore = defineStore('auth', {
         totalVariants: payload.variants.length,
         validVariants: payload.variants.length,
         invalidVariants: 0,
-        analysisNotes: payload.referenceSequence || 'Analisis generado desde frontend',
+        analysisNotes: payload.referenceSequence || 'Análisis generado desde frontend',
         processedAt: new Date().toISOString(),
       })
 
@@ -187,11 +212,11 @@ export const useAuthStore = defineStore('auth', {
         patientId,
         professionalId: this.user.id,
         variantImportId: variantImport.id,
-        title: `Informe genetico ${new Date().toLocaleDateString('es-ES')}`,
+        title: `Informe genético ${new Date().toLocaleDateString('es-ES')}`,
         reportStatus: 'GENERATED',
-        summary: `Se registraron ${createdVariants.length} variante(s) para revision clinica.`,
+        summary: `Se registraron ${createdVariants.length} variante(s) para revisión clínica.`,
         conclusion:
-          payload.referenceSequence || 'Informe preliminar generado automaticamente desde la plataforma.',
+          payload.referenceSequence || 'Informe preliminar generado automáticamente desde la plataforma.',
         generatedAt: new Date().toISOString(),
         pdfPath: null,
       })
@@ -206,7 +231,7 @@ export const useAuthStore = defineStore('auth', {
           matchedVariant: null,
           clinicalSignificance: null,
           associatedDisease: null,
-          interpretation: 'Pendiente de interpretacion clinica.',
+          interpretation: 'Pendiente de interpretación clínica.',
           recommendation: 'Revisar variante en consulta profesional.',
         })
       }
@@ -219,7 +244,7 @@ export const useAuthStore = defineStore('auth', {
           id: variant.id,
           gene: variant.gene,
           mutationCode: variant.hgvsC || 'Sin HGVS',
-          disease: 'Pendiente de clasificacion',
+          disease: 'Pendiente de clasificación',
           recommendation: 'Revisar por el profesional sanitario',
         })),
       }

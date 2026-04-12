@@ -8,11 +8,6 @@ export async function getAnalysisReports(params = {}) {
   return response.data?.data || response.data
 }
 
-export async function getAnalysisReportById(id) {
-  const response = await api.get(`${ANALYSIS_REPORTS_ENDPOINT}/${id}`)
-  return response.data?.data || response.data
-}
-
 export async function createAnalysisReport(payload) {
   const response = await api.post(ANALYSIS_REPORTS_ENDPOINT, payload)
   return response.data?.data || response.data

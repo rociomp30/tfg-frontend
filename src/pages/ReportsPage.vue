@@ -7,7 +7,7 @@
             {{ authStore.isPatient ? 'Historial del paciente' : 'Actividad de muestras' }}
           </div>
           <h2 class="page-title">
-            {{ authStore.isPatient ? 'Mis informes geneticos' : 'Cartera clinica de analisis' }}
+            {{ authStore.isPatient ? 'Mis informes genéticos' : 'Cartera clínica de análisis' }}
           </h2>
           <p class="page-subtitle">
             {{
@@ -53,7 +53,7 @@
 
         <q-card flat class="portfolio-stat-card portfolio-stat-card--recent">
           <q-card-section>
-            <div class="portfolio-stat-card__eyebrow">Ultima actividad</div>
+            <div class="portfolio-stat-card__eyebrow">Última actividad</div>
             <div class="text-h6 text-weight-bold">{{ latestPortfolioItem.sampleLabel }}</div>
             <div class="portfolio-recent-pill">
               <div class="portfolio-status-dot" :class="`portfolio-status-dot--${latestPortfolioItem.status}`"></div>
@@ -72,7 +72,7 @@
           <input
             v-model="searchTerm"
             type="text"
-            placeholder="Buscar por informe, paciente o codigo..."
+            placeholder="Buscar por informe, paciente o código..."
           />
         </div>
 
@@ -98,7 +98,7 @@
           <div>Referencia</div>
           <div>Fecha</div>
           <div>Estado</div>
-          <div class="text-right">Accion</div>
+          <div class="text-right">Acción</div>
         </div>
 
         <div v-if="filteredRows.length" class="portfolio-table__body">
@@ -173,7 +173,7 @@
 
           <div class="portfolio-summary-grid">
             <div class="portfolio-summary-card">
-              <div class="text-caption">Codigo</div>
+              <div class="text-caption">Código</div>
               <strong>{{ selectedSample.sampleLabel }}</strong>
             </div>
             <div class="portfolio-summary-card">
@@ -241,7 +241,7 @@ const portfolioRows = computed(() =>
 
     const patientEmail = authStore.isPatient
       ? authStore.user?.email || 'No disponible'
-      : patient?.userId || 'Paciente registrado'
+      : patient?.clinicalIdentifier || 'Paciente registrado'
 
     return {
       ...analysis,
@@ -252,7 +252,7 @@ const portfolioRows = computed(() =>
       sampleLabel: analysis.reportCode || `REP-${String(index + 1).padStart(4, '0')}`,
       lastAnalysisLabel: formatDate(analysis.createdAt),
       status: analysis.reportStatus || analysis.analysisStatus || 'DRAFT',
-      resultLabel: analysis.hasDetectedMutations ? 'Revision recomendada' : 'Informe generado',
+      resultLabel: analysis.hasDetectedMutations ? 'Revisión recomendada' : 'Informe generado',
     }
   }),
 )

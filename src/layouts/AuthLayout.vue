@@ -5,7 +5,7 @@
         <img :src="appLogo" alt="TFG Genetic" class="brand-logo" />
         <div>
           <div class="text-subtitle2 text-weight-bold">TFG Genetic</div>
-          <div class="text-caption">Analisis genetico asistido</div>
+          <div class="text-caption">Análisis genético asistido</div>
         </div>
       </div>
 

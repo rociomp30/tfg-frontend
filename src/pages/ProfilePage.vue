@@ -6,7 +6,7 @@
           <div class="text-overline text-accent">Portal del paciente</div>
           <h2 class="page-title">Bienvenido de nuevo, {{ authStore.user?.name || 'paciente' }}.</h2>
           <p class="page-subtitle">
-            Tu perfil y tus informes se cargan directamente desde el backend clinico.
+            Tu perfil y tus informes se cargan directamente desde el backend clínico.
           </p>
         </div>
       </section>
@@ -16,7 +16,7 @@
           <q-card-section class="patient-profile-card__section">
             <div class="patient-profile-card__header">
               <div>
-                <div class="text-overline text-accent">Informacion personal</div>
+                <div class="text-overline text-accent">Información personal</div>
                 <div class="text-h4 text-weight-bold">Mi perfil</div>
               </div>
             </div>
@@ -41,7 +41,7 @@
               <div class="patient-detail">
                 <div class="patient-detail__icon"><q-icon name="fingerprint" /></div>
                 <div>
-                  <div class="patient-detail__label">Identificador clinico</div>
+                  <div class="patient-detail__label">Identificador clínico</div>
                   <div class="patient-detail__value">{{ patientReference }}</div>
                 </div>
               </div>
@@ -66,7 +66,7 @@
                 <strong>{{ authStore.analysisCount }}</strong>
               </div>
               <div class="patient-status-card__row">
-                <span>Ultimo analisis</span>
+                <span>Último análisis</span>
                 <strong>{{ lastAnalysisDate }}</strong>
               </div>
             </q-card-section>

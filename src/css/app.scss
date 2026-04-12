@@ -1,8 +1,8 @@
 body {
   font-family: 'Segoe UI', sans-serif;
   background:
-    radial-gradient(circle at top left, rgba(168, 85, 247, 0.18), transparent 30%),
-    linear-gradient(180deg, #fcfaff 0%, #f3ecff 100%);
+    radial-gradient(circle at top left, rgba(196, 181, 253, 0.28), transparent 30%),
+    linear-gradient(180deg, #fdfbff 0%, #f4effc 100%);
   color: #221b33;
   transition:
     background 0.35s ease,
@@ -10,20 +10,20 @@ body {
 }
 
 body[data-theme='light'] {
-  --app-bg: #f6f0ff;
+  --app-bg: #f7f2fb;
   --app-bg-strong: #ffffff;
   --app-bg-soft: rgba(255, 255, 255, 0.84);
   --app-surface: rgba(255, 255, 255, 0.92);
-  --app-surface-muted: #f4ebff;
-  --app-border: rgba(126, 34, 206, 0.12);
-  --app-border-strong: rgba(126, 34, 206, 0.2);
+  --app-surface-muted: #f3ebf8;
+  --app-border: rgba(167, 139, 250, 0.14);
+  --app-border-strong: rgba(167, 139, 250, 0.24);
   --app-text: #221b33;
   --app-text-soft: #675a85;
-  --app-primary: #7e22ce;
-  --app-primary-strong: #581c87;
-  --app-primary-soft: rgba(168, 85, 247, 0.16);
-  --app-header: linear-gradient(135deg, #4c1d95 0%, #7e22ce 52%, #c084fc 100%);
-  --app-shadow: 0 20px 55px rgba(88, 28, 135, 0.14);
+  --app-primary: #a78bfa;
+  --app-primary-strong: #7c69d9;
+  --app-primary-soft: rgba(196, 181, 253, 0.28);
+  --app-header: linear-gradient(135deg, #7c69d9 0%, #a78bfa 52%, #d8b4fe 100%);
+  --app-shadow: 0 20px 55px rgba(124, 105, 217, 0.14);
 }
 
 body[data-theme='dark'] {
@@ -32,21 +32,21 @@ body[data-theme='dark'] {
   --app-bg-soft: rgba(18, 15, 24, 0.88);
   --app-surface: rgba(18, 15, 24, 0.92);
   --app-surface-muted: #1a1224;
-  --app-border: rgba(192, 132, 252, 0.16);
-  --app-border-strong: rgba(192, 132, 252, 0.3);
+  --app-border: rgba(216, 180, 254, 0.18);
+  --app-border-strong: rgba(216, 180, 254, 0.3);
   --app-text: #f5eeff;
   --app-text-soft: #bbabd8;
-  --app-primary: #c084fc;
+  --app-primary: #d8b4fe;
   --app-primary-strong: #e9d5ff;
-  --app-primary-soft: rgba(192, 132, 252, 0.18);
-  --app-header: linear-gradient(135deg, #120914 0%, #3b0764 52%, #7e22ce 100%);
+  --app-primary-soft: rgba(216, 180, 254, 0.18);
+  --app-header: linear-gradient(135deg, #120914 0%, #5f4bb5 52%, #a78bfa 100%);
   --app-shadow: 0 22px 60px rgba(0, 0, 0, 0.34);
 }
 
 body[data-theme='dark'] {
   background:
-    radial-gradient(circle at top left, rgba(168, 85, 247, 0.22), transparent 28%),
-    radial-gradient(circle at bottom right, rgba(76, 29, 149, 0.3), transparent 26%),
+    radial-gradient(circle at top left, rgba(216, 180, 254, 0.2), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(124, 105, 217, 0.28), transparent 26%),
     linear-gradient(180deg, #050508 0%, #0d0814 100%);
   color: var(--app-text);
 }
@@ -104,6 +104,19 @@ body[data-theme='dark'] {
   height: 40px;
 }
 
+body[data-theme='light'] .app-header .brand-logo {
+  filter:
+    brightness(0.58)
+    saturate(1.2)
+    contrast(1.08)
+    drop-shadow(0 1px 0 rgba(255, 255, 255, 0.18));
+}
+
+body[data-theme='dark'] .app-header .brand-logo,
+body[data-theme='dark'] .auth-topbar .brand-logo {
+  filter: none;
+}
+
 .drawer-logo {
   width: 58px;
   height: 58px;
@@ -154,6 +167,86 @@ body[data-theme='dark'] {
   left: 1px;
   width: 12px;
   height: 12px;
+  border-radius: 999px;
+}
+
+.app-header .theme-switcher {
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 18px rgba(45, 10, 77, 0.14);
+}
+
+.app-header .theme-switcher .q-icon {
+  opacity: 0.78;
+  color: var(--app-text);
+}
+
+.app-header .theme-switcher .q-toggle__inner {
+  min-width: 38px;
+  min-height: 22px;
+}
+
+.app-header .theme-switcher .q-toggle__track {
+  height: 16px;
+  border-radius: 999px;
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.2);
+}
+
+.app-header .theme-switcher .q-toggle__thumb {
+  top: 1px;
+  left: 1px;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: var(--app-primary);
+  box-shadow: none;
+}
+
+body[data-theme='dark'] .app-header .theme-switcher {
+  gap: 8px;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 18px rgba(45, 10, 77, 0.14);
+}
+
+body[data-theme='dark'] .app-header .theme-switcher .q-icon {
+  opacity: 0.78;
+  color: var(--app-text);
+}
+
+body[data-theme='dark'] .app-header .theme-switcher .q-toggle__track {
+  opacity: 1;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+body[data-theme='dark'] .app-header .theme-switcher .q-toggle__thumb {
+  background: var(--app-primary);
+  box-shadow: none;
+}
+
+body[data-theme='dark'] .auth-topbar .theme-switcher {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 18px rgba(45, 10, 77, 0.14);
+}
+
+body[data-theme='dark'] .auth-topbar .theme-switcher .q-icon {
+  opacity: 0.78;
+  color: var(--app-text);
+}
+
+body[data-theme='dark'] .auth-topbar .theme-switcher .q-toggle__track {
+  opacity: 0.34;
+  background: initial;
+}
+
+body[data-theme='dark'] .auth-topbar .theme-switcher .q-toggle__thumb {
+  background: initial;
+  box-shadow: none;
 }
 
 .login-page,
@@ -377,6 +470,10 @@ body[data-theme='dark'] {
   gap: 10px;
 }
 
+.login-field-group--error .login-field-label {
+  color: #c2410c;
+}
+
 .login-field-header {
   display: flex;
   justify-content: space-between;
@@ -408,6 +505,11 @@ body[data-theme='dark'] {
   border-radius: 14px;
   background: color-mix(in srgb, var(--app-bg-strong) 88%, #dce8fb 12%);
   border: 1px solid rgba(146, 173, 219, 0.3);
+}
+
+.login-field-group--error .login-field {
+  border-color: rgba(220, 38, 38, 0.72);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
 }
 
 .login-field .q-field__control {
@@ -442,8 +544,31 @@ body[data-theme='dark'] {
   font-size: 1.08rem;
 }
 
+.login-field-error {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #c2410c;
+}
+
+
 .login-password-icon {
-  color: rgba(39, 48, 74, 0.55);
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  color: color-mix(in srgb, var(--app-text) 82%, var(--app-primary) 18%);
+  background: color-mix(in srgb, var(--app-primary-soft) 26%, transparent 74%);
+  transition:
+    color 0.2s ease,
+    background-color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.login-password-icon:hover {
+  color: var(--app-primary);
+  background: color-mix(in srgb, var(--app-primary-soft) 42%, transparent 58%);
+  transform: scale(1.04);
 }
 
 .panel-eyebrow,
@@ -452,6 +577,7 @@ body[data-theme='dark'] {
 }
 
 .login-button {
+  width: 100%;
   min-height: 50px;
 }
 
@@ -462,8 +588,8 @@ body[data-theme='dark'] {
   font-size: 1.15rem;
   font-weight: 700;
   color: #ffffff;
-  background: linear-gradient(180deg, #6d0fd8 0%, #560fb7 100%) !important;
-  box-shadow: 0 10px 20px rgba(96, 19, 185, 0.28);
+  background: linear-gradient(180deg, #7c3aed 0%, #6d28d9 100%) !important;
+  box-shadow: none;
 }
 
 .login-divider {
@@ -488,13 +614,14 @@ body[data-theme='dark'] {
 .login-secondary-link {
   display: grid;
   place-items: center;
-  min-height: 58px;
+  width: 100%;
+  min-height: 60px;
   border-radius: 12px;
   background: color-mix(in srgb, var(--app-primary-soft) 75%, white 25%);
   color: #191b63;
   text-decoration: none;
-  font-size: 1.06rem;
-  font-weight: 600;
+  font-size: 1.15rem;
+  font-weight: 700;
 }
 
 .login-security-bar {
@@ -562,9 +689,9 @@ body[data-theme='dark'] {
 
 .header-user__avatar {
   font-weight: 700;
-  width: 38px;
-  height: 38px;
-  font-size: 1rem;
+  width: 34px;
+  height: 34px;
+  font-size: 0.9rem;
 }
 
 .app-drawer {

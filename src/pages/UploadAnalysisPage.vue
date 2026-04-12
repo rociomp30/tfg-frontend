@@ -4,7 +4,7 @@
       <section class="upload-curator__main">
         <div class="upload-curator__header">
           <div class="upload-curator__breadcrumbs">
-            <span>Analisis</span>
+            <span>Análisis</span>
             <q-icon name="chevron_right" size="16px" />
             <span>Portal profesional</span>
             <q-icon name="chevron_right" size="16px" />
@@ -13,8 +13,8 @@
 
           <div class="upload-curator__heading">
             <div>
-              <div class="text-overline text-accent">Nuevo analisis</div>
-              <h2 class="page-title">Nueva entrada de variantes geneticas</h2>
+              <div class="text-overline text-accent">Nuevo análisis</div>
+              <h2 class="page-title">Nueva entrada de variantes genéticas</h2>
               <p class="page-subtitle">
                 Registra variantes manualmente y genera un informe preliminar para un paciente.
               </p>
@@ -27,7 +27,7 @@
         </div>
 
         <q-banner v-if="!authStore.isProfessional" class="q-mb-md" rounded type="warning">
-          Esta pantalla esta disponible solo para personal sanitario.
+          Esta pantalla está disponible solo para personal sanitario.
         </q-banner>
 
         <q-form ref="analysisFormRef" class="upload-curator__stack" @submit="submitAnalysis">
@@ -37,7 +37,7 @@
                 <div>
                   <div class="text-h5 text-weight-bold">Paciente y contexto</div>
                   <div class="text-caption">
-                    Selecciona el paciente al que se asociara el analisis.
+                    Selecciona el paciente al que se asociará el análisis.
                   </div>
                 </div>
                 <q-icon name="groups" size="20px" class="text-accent" />
@@ -59,8 +59,8 @@
                   outlined
                   type="textarea"
                   autogrow
-                  label="Observaciones clinicas"
-                  placeholder="Contexto clinico, transcript o notas para el informe"
+                  label="Observaciones clínicas"
+                  placeholder="Contexto clínico, transcript o notas para el informe"
                   class="curator-field curator-field--wide"
                 />
               </div>
@@ -73,7 +73,7 @@
                 <div>
                   <div class="text-h5 text-weight-bold">Entrada manual</div>
                   <div class="text-caption">
-                    Introduce cada variante en formato estructurado para componer el analisis.
+                    Introduce cada variante en formato estructurado para componer el análisis.
                   </div>
                 </div>
                 <q-icon name="tune" size="20px" class="text-accent" />
@@ -108,7 +108,7 @@
                   type="button"
                   color="primary"
                   icon="add"
-                  label="Add"
+                  label="Añadir"
                   no-caps
                   unelevated
                   class="curator-add-button"
@@ -159,7 +159,7 @@
               no-caps
               unelevated
               :loading="loading"
-              label="Guardar analisis"
+              label="Guardar análisis"
               class="upload-curator__primary"
             />
           </div>
@@ -172,7 +172,7 @@
             <div class="curator-side-card__header">
               <div>
                 <div class="text-h6 text-weight-bold">Estado del formulario</div>
-                <div class="text-caption">Revision previa antes de guardar</div>
+                <div class="text-caption">Revisión previa antes de guardar</div>
               </div>
               <div class="curator-status-dot"></div>
             </div>
@@ -289,7 +289,7 @@ const validationSteps = computed(() => [
   },
   {
     label: 'Variantes',
-    caption: manualVariants.value.length ? 'Variantes listas para guardar' : 'Anade al menos una variante',
+    caption: manualVariants.value.length ? 'Variantes listas para guardar' : 'Añade al menos una variante',
     status: manualVariants.value.length ? 'done' : 'pending',
   },
   {
@@ -307,7 +307,7 @@ function addManualVariant() {
   if (!gene) {
     $q.notify({
       type: 'warning',
-      message: 'Introduce al menos el gen antes de anadir la variante',
+      message: 'Introduce al menos el gen antes de añadir la variante',
     })
     return
   }
@@ -345,7 +345,7 @@ async function submitAnalysis() {
   if (!authStore.isProfessional) {
     $q.notify({
       type: 'negative',
-      message: 'Solo el personal sanitario puede registrar analisis.',
+      message: 'Solo el personal sanitario puede registrar análisis.',
     })
     return
   }
@@ -361,7 +361,7 @@ async function submitAnalysis() {
   if (!manualVariants.value.length) {
     $q.notify({
       type: 'warning',
-      message: 'Anade al menos una variante manual antes de guardar.',
+      message: 'Añade al menos una variante manual antes de guardar.',
     })
     return
   }
@@ -382,7 +382,7 @@ async function submitAnalysis() {
 
     $q.notify({
       type: 'positive',
-      message: 'Analisis registrado correctamente en el backend.',
+      message: 'Análisis registrado correctamente en el backend.',
     })
   } catch (error) {
     $q.notify({
@@ -390,7 +390,7 @@ async function submitAnalysis() {
       message:
         error.response?.data?.message ||
         error.message ||
-        'No se pudo guardar el analisis.',
+        'No se pudo guardar el análisis.',
     })
   } finally {
     loading.value = false

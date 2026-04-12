@@ -30,7 +30,7 @@
           <q-avatar color="white" text-color="primary" class="header-user__avatar">
             {{ userInitials }}
           </q-avatar>
-          <q-btn flat round dense icon="logout" aria-label="Cerrar sesion" @click="handleLogout" />
+          <q-btn flat round dense icon="logout" aria-label="Cerrar sesión" @click="handleLogout" />
         </div>
       </q-toolbar>
     </q-header>
@@ -44,9 +44,9 @@
     >
       <div class="drawer-brand">
         <div class="text-overline">TFG</div>
-        <div class="text-h6 text-weight-bold">Panel genetico</div>
+        <div class="text-h6 text-weight-bold">Panel genético</div>
         <div class="text-caption">
-          Gestion de secuencias, informes y resultados orientativos.
+          Gestión de secuencias, informes y resultados orientativos.
         </div>
       </div>
 
@@ -75,7 +75,7 @@
           <q-card-section>
             <div class="text-subtitle2 text-weight-semibold">Actividad reciente</div>
             <div class="text-caption q-mt-xs">
-              {{ authStore.analysisCount }} analisis registrados
+              {{ authStore.analysisCount }} análisis registrados
             </div>
             <div class="text-caption">
               {{ authStore.positiveAnalysisCount }} con coincidencias detectadas
@@ -144,7 +144,7 @@ const navigationItems = computed(() =>
           to: '/app/dashboard',
         },
         {
-          label: 'Nuevo analisis',
+          label: 'Nuevo análisis',
           caption: 'Subir informe o secuencia',
           icon: 'upload_file',
           to: '/app/upload',

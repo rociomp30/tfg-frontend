@@ -3,9 +3,9 @@
     <section class="hero-banner">
       <div>
         <div class="text-overline text-accent">Panel principal</div>
-        <h2 class="page-title">Seguimiento del analisis genetico</h2>
+        <h2 class="page-title">Seguimiento del análisis genético</h2>
         <p class="page-subtitle">
-          Consulta tu actividad, accede a tus informes y lanza nuevas revisiones desde un unico espacio.
+          Consulta tu actividad, accede a tus informes y lanza nuevas revisiones desde un único espacio.
         </p>
       </div>
 
@@ -49,7 +49,7 @@
 
       <q-card flat bordered class="stat-card">
         <q-card-section>
-          <div class="stat-label">Ultimo estado</div>
+          <div class="stat-label">Último estado</div>
           <div class="stat-value status-text">
             {{ authStore.lastAnalysis?.reportStatus || authStore.lastAnalysis?.analysisStatus || 'Sin registros' }}
           </div>
@@ -62,8 +62,8 @@
       <q-card flat bordered class="panel-card">
         <q-card-section class="row items-center justify-between">
           <div>
-            <div class="text-h6 text-weight-bold">Ultimo informe</div>
-            <div class="text-caption text-grey-7">Resumen del ultimo informe generado</div>
+            <div class="text-h6 text-weight-bold">Último informe</div>
+            <div class="text-caption text-grey-7">Resumen del último informe generado</div>
           </div>
           <q-btn
             flat
@@ -87,7 +87,7 @@
           >
             {{
               authStore.lastAnalysis.hasDetectedMutations
-                ? 'Revision recomendada'
+                ? 'Revisión recomendada'
                 : 'Informe generado'
             }}
           </q-chip>
@@ -95,7 +95,7 @@
         <q-card-section v-else>
           <div class="empty-state">
             <q-icon name="description" size="36px" color="primary" />
-            <p>Aun no hay informes sincronizados para esta cuenta.</p>
+            <p>Aún no hay informes sincronizados para esta cuenta.</p>
           </div>
         </q-card-section>
       </q-card>
@@ -115,7 +115,7 @@ authStore.init()
 
 const lastAnalysisDate = computed(() => {
   if (!authStore.lastAnalysis) {
-    return 'Todavia no hay fecha disponible'
+    return 'Todavía no hay fecha disponible'
   }
 
   return new Date(authStore.lastAnalysis.createdAt).toLocaleString('es-ES')
